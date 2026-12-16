@@ -32,10 +32,10 @@
 - live-tested: no
 - unverified: the app password needs "Allow access to your direct messages"; the manager's DM settings must allow messages from accounts they don't follow (else getConvoForMembers fails, logged only)
 
-## Manager is also DMed when a post goes out
-- date: 2026-12-16 · status: active
-- what: after the cron sender marks a post `sent`, `notifyPostSent` DMs every `admin` User from the Clover Kiss account: "Posted to @cloverkisscinema.club (by @author)" + a bsky.app link + the live post embedded as `app.bsky.embed.record` (so it renders with its images). `sendPost`/`postSegments` now return the first post's `{ uri, cid }`. Failure is logged only; the post stays `sent`. Retried posts DM again when they finally send
-- why: user request — see the final posted version in DMs
-- confidence: DM `maxGraphemes: 1000` and `embed` → `app.bsky.embed.record` verified in installed `@atproto/api` lexicon; live-tested: no
+## Posted notices go to the "Clover Kiss Contributors" group chat
+- date: 2026-12-16 · status: active (replaces the same-day plan to DM the manager)
+- what: after the cron sender marks a post `sent`, `notifyPostSent` posts in the group chat named `NOTIFY_GROUP_NAME` (default "Clover Kiss Contributors") from the Clover Kiss account: "Posted to @cloverkisscinema.club (by @author)" + bsky.app link + the live post embedded as `app.bsky.embed.record`. The group is found by name in `chat.bsky.convo.listConvos` (convo `kind` = `chat.bsky.convo.defs#groupConvo`, `kind.name`), id cached, re-looked-up after a failure. Approval-needed DMs still go to the manager only. `sendPost`/`postSegments` return the first post's `{ uri, cid }`. Failure is logged only; the post stays `sent`. Retried posts notify again when they finally send
+- why: user request — contributors see the final posted version, not just the manager
+- confidence: group convos, `kind.name`, `listConvos` and DM limits (`maxGraphemes: 1000`, `embed` → `app.bsky.embed.record`) checked in the lexicons: group fields are only in `@atproto/api` 0.34.1 (checked via `npm pack`); installed 0.13.35 predates them but passes unknown fields through. live-tested: no
 - live-tested: no
-- unverified: that the DM renders the embedded post card; needs the DM-enabled app password (same as the approval DM)
+- unverified: that group messages from the Clover Kiss account are accepted (it must be a member, the group not locked); that 0.13.35 returns `kind` untouched; that the embedded post card renders in the group

@@ -68,8 +68,8 @@
 - tested: ad-hoc browser run — Pending tab, Scheduled tab, approve dialog and Calendar day list each show the end of a ~260-char two-paragraph post and its image; client builds. Not checked: Templates pages with long text, DM
 - live-tested: no
 
-## 2026-12-16 — DM the manager when a post is sent
-- added: `notifyPostSent` (`server/lib/notify.js`), called from `server/cron.js`; `sendPost` returns the post ref
+## 2026-12-16 — notify the contributors group when a post is sent
+- added: `notifyPostSent` (`server/lib/notify.js`) posts to the "Clover Kiss Contributors" group chat, found by name; called from `server/cron.js`; `sendPost` returns the post ref; `NOTIFY_GROUP_NAME` env var (optional)
 - why: decisions/bluesky-and-media.md
-- tested: fake-agent run — one DM to the manager only (not crew), right text/link/embed; failure path doesn't throw. Real DM not sent
+- tested: fake-agent runs — finds the exact-named group across pages, ignores a similarly named group and direct chats, caches the id, sends text + link + embed; missing group logs without throwing. Real message not sent
 - live-tested: no
