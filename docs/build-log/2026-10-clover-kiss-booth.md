@@ -67,3 +67,9 @@
 - supersedes: 2026-10-15 "premiered previews in full" (now applies to every status)
 - tested: ad-hoc browser run — Pending tab, Scheduled tab, approve dialog and Calendar day list each show the end of a ~260-char two-paragraph post and its image; client builds. Not checked: Templates pages with long text, DM
 - live-tested: no
+
+## 2026-12-16 — DM the manager when a post is sent
+- added: `notifyPostSent` (`server/lib/notify.js`), called from `server/cron.js`; `sendPost` returns the post ref
+- why: decisions/bluesky-and-media.md
+- tested: fake-agent run — one DM to the manager only (not crew), right text/link/embed; failure path doesn't throw. Real DM not sent
+- live-tested: no

@@ -1,6 +1,7 @@
 const cron = require('node-cron');
 const prisma = require('./lib/db');
 const { sendPost } = require('./lib/atproto');
+const { notifyPostSent } = require('./lib/notify');
 
 let running = false;
 
@@ -17,12 +18,13 @@ async function sendDuePosts() {
 
   for (const post of duePosts) {
     try {
-      await sendPost(post);
+      const ref = await sendPost(post);
       await prisma.post.update({
         where: { id: post.id },
         data: { status: 'sent', sentAt: new Date(), errorMsg: null },
       });
       console.log(`[cron] Post ${post.id} sent successfully`);
+      notifyPostSent(post, ref); // DM the manager; never throws
     } catch (err) {
       await prisma.post.update({
         where: { id: post.id },
