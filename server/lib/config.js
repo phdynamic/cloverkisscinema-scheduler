@@ -11,6 +11,8 @@ module.exports = {
   MAX_IMAGE_BYTES: 1000000,
   SESSION_DAYS: 14,
   CKC_HANDLE: normalizeHandle(process.env.CKC_HANDLE || 'cloverkisscinema.club'),
+  // Name of the Bluesky group chat (in the Clover Kiss account's DM list) that gets "posted" notices.
+  NOTIFY_GROUP_NAME: (process.env.NOTIFY_GROUP_NAME || 'Clover Kiss Contributors').trim(),
   ADMIN_HANDLE: process.env.ADMIN_HANDLE ? normalizeHandle(process.env.ADMIN_HANDLE) : null,
   ADMIN_DID: (process.env.ADMIN_DID || '').trim() || null,
 };

@@ -77,6 +77,7 @@ async function uploadBlob(agent, filePath) {
   return response.data.blob;
 }
 
+// Returns a reference ({ uri, cid }) to the first post, so callers can link to it.
 async function postSegments(agent, threads) {
   let rootRef = null;
   let parentRef = null;
@@ -106,18 +107,18 @@ async function postSegments(agent, threads) {
     if (!rootRef) rootRef = ref;
     parentRef = ref;
   }
+  return rootRef;
 }
 
 async function sendPost(post) {
   const threads = [...post.threads].sort((a, b) => a.position - b.position);
   try {
-    await postSegments(await getAgent(), threads);
+    return await postSegments(await getAgent(), threads);
   } catch (err) {
     // An expired/revoked session surfaces as 401 (or ExpiredToken): log in again once.
     if (err.status === 401 || /ExpiredToken|InvalidToken/i.test(err.message || '')) {
       clearAgent();
-      await postSegments(await getAgent(), threads);
-      return;
+      return await postSegments(await getAgent(), threads);
     }
     throw err;
   }
